@@ -1,0 +1,31 @@
+! 2. KAT SWITCH KONFİGÜRASYONU
+! -----------------------------------
+enable
+configure terminal
+
+! VLAN 50 - Finance (Finans) Birimi Ayarları
+interface range fastEthernet 0/1-2
+ switchport mode access
+ switchport access vlan 50
+ exit
+
+! VLAN 40 - HR (İnsan Kaynakları) Birimi Ayarları
+interface range fastEthernet 0/3-4
+ switchport mode access
+ switchport access vlan 40
+ exit
+
+! VLAN 30 - Sales (Satış) Birimi Ayarları
+interface range fastEthernet 0/5-6
+ switchport mode access
+ switchport access vlan 30
+ exit
+
+! Router Bağlantısı (Trunk Port) Ayarları
+interface fastEthernet 0/8
+ switchport mode trunk
+ exit
+
+! Ayarları Kaydet
+do write
+exit

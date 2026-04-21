@@ -1,0 +1,75 @@
+! 2. KAT ROUTER KONFİGÜRASYONU (MERKEZ/ARA KAT)
+! -----------------------------------
+enable
+configure terminal
+
+interface Serial0/0/0
+ ip address 10.10.10.1 255.255.255.252
+ no shutdown
+ exit
+
+interface Serial0/0/1
+ ip address 10.10.10.10 255.255.255.252
+ no shutdown
+ exit
+
+
+! --- Arayüz Aktivasyonu ---
+interface gigabitEthernet 0/0
+ no shutdown
+ exit
+
+! --- DHCP Havuz Tanımlamaları ---
+! Finance (VLAN 50)
+ip dhcp pool finance
+ network 192.168.5.0 255.255.255.0
+ default-router 192.168.5.1
+ dns-server 192.168.5.1
+ exit
+
+! HR (VLAN 40)
+ip dhcp pool hr
+ network 192.168.4.0 255.255.255.0
+ default-router 192.168.4.1
+ dns-server 192.168.4.1
+ exit
+
+! Sales (VLAN 30)
+ip dhcp pool sales
+ network 192.168.3.0 255.255.255.0
+ default-router 192.168.3.1
+ dns-server 192.168.3.1
+ exit
+
+! --- Sub-interface ve Inter-VLAN Routing Ayarları ---
+! VLAN 50
+interface gigabitEthernet 0/0.50
+ encapsulation dot1Q 50
+ ip address 192.168.5.1 255.255.255.0
+ exit
+
+! VLAN 40
+interface gigabitEthernet 0/0.40
+ encapsulation dot1Q 40
+ ip address 192.168.4.1 255.255.255.0
+ exit
+
+! VLAN 30
+interface gigabitEthernet 0/0.30
+ encapsulation dot1Q 30
+ ip address 192.168.3.1 255.255.255.0
+ exit
+
+! --- OSPF Yönlendirme Protokolü ---
+router ospf 10
+ log-adjacency-changes
+ network 10.10.10.0 0.0.0.3 area 0
+ network 10.10.10.8 0.0.0.3 area 0
+ network 192.168.5.0 0.0.0.255 area 0
+ network 192.168.4.0 0.0.0.255 area 0
+ network 192.168.3.0 0.0.0.255 area 0
+ exit
+
+! Ayarları Kaydet
+do write
+exit

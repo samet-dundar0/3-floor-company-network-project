@@ -1,0 +1,60 @@
+! 3. KAT ROUTER KONFİGÜRASYONU
+! -----------------------------------
+enable
+configure terminal
+
+interface Serial0/0/0
+ ip address 10.10.10.2 255.255.255.252
+ no shutdown
+ exit
+
+interface Serial0/0/1
+ ip address 10.10.10.6 255.255.255.252
+ no shutdown
+ exit
+
+! --- Arayüz Aktivasyonu ---
+interface gigabitEthernet 0/0
+ no shutdown
+ exit
+
+! --- DHCP Havuz Tanımlamaları ---
+! IT Departmanı (VLAN 10)
+ip dhcp pool IT
+ network 192.168.1.0 255.255.255.0
+ default-router 192.168.1.1
+ dns-server 192.168.1.1
+ exit
+
+! Admin Departmanı (VLAN 20)
+ip dhcp pool admin
+ network 192.168.2.0 255.255.255.0
+ default-router 192.168.2.1
+ dns-server 192.168.2.1
+ exit
+
+! --- Sub-interface ve Inter-VLAN Routing Ayarları ---
+! VLAN 10 (IT)
+interface gigabitEthernet 0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.1.1 255.255.255.0
+ exit
+
+! VLAN 20 (Admin)
+interface gigabitEthernet 0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.2.1 255.255.255.0
+ exit
+
+! --- OSPF Yönlendirme Protokolü ---
+router ospf 10
+ log-adjacency-changes
+ network 10.10.10.0 0.0.0.3 area 0
+ network 10.10.10.4 0.0.0.3 area 0
+ network 192.168.1.0 0.0.0.255 area 0
+ network 192.168.2.0 0.0.0.255 area 0
+ exit
+
+! Ayarları Kaydet
+do write
+exit

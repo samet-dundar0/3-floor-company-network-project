@@ -1,0 +1,31 @@
+1. KAT SWITCH KONFİGÜRASYONU
+-----------------------------------
+enable
+configure terminal
+
+! VLAN 80 - Reception Birimi Ayarları
+interface range fastEthernet 0/1-2
+ switchport mode access
+ switchport access vlan 80
+ exit
+
+! VLAN 70 - Store (Depo) Birimi Ayarları
+interface range fastEthernet 0/3-4
+ switchport mode access
+ switchport access vlan 70
+ exit
+
+! VLAN 60 - Logistics (Lojistik) Birimi Ayarları
+interface range fastEthernet 0/5-6
+ switchport mode access
+ switchport access vlan 60
+ exit
+
+! Router Bağlantısı (Trunk Port) Ayarları
+interface fastEthernet 0/8
+ switchport mode trunk
+ exit
+
+! Ayarları Kaydet
+do write
+exit

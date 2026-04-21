@@ -1,0 +1,25 @@
+! 3. KAT SWITCH KONFİGÜRASYONU
+! -----------------------------------
+enable
+configure terminal
+
+! VLAN 10 - IT Birimi Ayarları
+interface range fastEthernet 0/1-2
+ switchport mode access
+ switchport access vlan 10
+ exit
+
+! VLAN 20 - Admin (Yönetim) Birimi Ayarları
+interface range fastEthernet 0/3-4
+ switchport mode access
+ switchport access vlan 20
+ exit
+
+! Router Bağlantısı (Trunk Port) Ayarları
+interface fastEthernet 0/6
+ switchport mode trunk
+ exit
+
+! Ayarları Kaydet
+do write
+exit
